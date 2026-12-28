@@ -1,77 +1,70 @@
 (function (global) {
-    const LINK_BUNGA = {
-        matahari1: "https://cdn.jsdelivr.net/gh/dailygif/sayang@1973fdb946a88f7a662577b64d3be8723c394db2/5E2D91EE-6C5B-4F10-8151-4C0973200D2C.png",
-        matahari2: "https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7823.PNG",
-        matahari3: "https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7826.PNG",
-        matahari4: "https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7825.PNG",
-        matahari5: "https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7824.PNG",
+    const KATALOG_VERSION = '2026-12-29-1';
 
-        matahariCampuran: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/80C3E394-4D04-44A7-BB3C-42060D43C724.png",
-        elegantRose: "https://cdn.jsdelivr.net/gh/dailygif/sayang@dfe7c674c3abcbd966641eb870b4b24e21453fe5/9B94CBC7-932D-473B-8A37-9E36CF02DB47.png",
-        clasicRose: "https://cdn.jsdelivr.net/gh/dailygif/sayang@dfe7c674c3abcbd966641eb870b4b24e21453fe5/49AF1632-A41A-4508-A17B-D51FE0FAC9FB.png",
-        tulipWhitePink: "https://cdn.jsdelivr.net/gh/dailygif/sayang@85790c6be73311616dec26fba3d31ee9f9732b46/6F5F4352-4B96-4801-A63F-4DDDAA32D2AF.png",
-        tulipMerahKuning: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/FD86678E-B28E-4092-836D-025EF0CB0FCE.png",
-        tulipPink: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/C3D009CF-0FC6-41BF-9C50-3998C4983E5B.png",
-        tulipPinkKuning: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/7516E1F6-3D34-4E0C-86F9-9E14C5D11D7A.png",
-        whiteLily: "https://cdn.jsdelivr.net/gh/dailygif/sayang@a0162904e797c853127be7fd6686381c7130d6b8/339A36C1-65A7-46C5-A115-0453D7AFE8E4.png",
-        campuran1: "https://cdn.jsdelivr.net/gh/dailygif/sayang@a0162904e797c853127be7fd6686381c7130d6b8/82EABDE7-41F9-4CC4-BC8F-638C1D48654B.png",
-        campuran2: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/38511526-C8F9-4DF4-BBF0-B0A88324B16B.png",
-        brownCampur: "https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/E93DF109-FCB6-4D23-BD33-BFED4309C856.png" 
-        rose merah: "https://raw.githubusercontent.com/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK/a5fb62ee8ae79c53d3bc8b0bb25dfae6b518aa0c/WhatsApp%20Image%202026-12-29%20at%2000.34.49.jpeg"
+    // Dipisah per jenis/kelompok bunga
+    const KELOMPOK_MATAHARI = {
+        name: 'Koleksi Bunga Matahari',
+        items: [
+            { id: 'Matahari 1', name: 'Matahari Kuning', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@1973fdb946a88f7a662577b64d3be8723c394db2/5E2D91EE-6C5B-4F10-8151-4C0973200D2C.png' },
+            { id: 'Matahari 2', name: 'Matahari 2', img: 'https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7823.PNG' },
+            { id: 'Matahari 3', name: 'Matahari 3', img: 'https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7826.PNG' },
+            { id: 'Matahari 4', name: 'Matahari 4', img: 'https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7825.PNG' },
+            { id: 'Matahari 5', name: 'Matahari 5', img: 'https://cdn.jsdelivr.net/gh/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK@60fd9a3eb6458ce34f174316021071217e589727/IMG_7824.PNG' },
+            { id: 'Matahari Campuran', name: 'Matahari Campuran', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/80C3E394-4D04-44A7-BB3C-42060D43C724.png' }
+        ]
     };
 
-    function ambilDaftarMatahariOtomatis() {
-        const daftar = [];
-        Object.keys(LINK_BUNGA).forEach((key) => {
-            const match = key.match(/^matahari(\d+)$/i);
-            if (match) {
-                const nomor = match[1];
-                const linkUrl = (LINK_BUNGA[key] || '').trim();
-                if (linkUrl !== '') {
-                    daftar.push({
-                        id: `Matahari ${nomor}`,
-                        name: nomor === '1' ? 'Matahari Kuning' : `Matahari ${nomor}`,
-                        img: linkUrl
-                    });
-                }
-            }
-        });
+    const KELOMPOK_ROSE = {
+        name: 'Koleksi Bunga Rose',
+        items: [
+            { id: 'Elegant Rose', name: 'Elegant Rose', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@dfe7c674c3abcbd966641eb870b4b24e21453fe5/9B94CBC7-932D-473B-8A37-9E36CF02DB47.png' },
+            { id: 'Clasic Rose', name: 'Rose Clasic', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@dfe7c674c3abcbd966641eb870b4b24e21453fe5/49AF1632-A41A-4508-A17B-D51FE0FAC9FB.png' },
+            { id: 'Rose Merah', name: 'Rose Merah', img: 'https://raw.githubusercontent.com/DailyGiftBouquetBungaDigital/UBAH-FOTO-MENJADI-LINK/a5fb62ee8ae79c53d3bc8b0bb25dfae6b518aa0c/WhatsApp%20Image%202026-12-29%20at%2000.34.49.jpeg' }
+        ]
+    };
 
-        if (LINK_BUNGA.matahariCampuran && LINK_BUNGA.matahariCampuran.trim() !== '') {
-            daftar.push({
-                id: 'Matahari Campuran',
-                name: 'Matahari Campuran',
-                img: LINK_BUNGA.matahariCampuran.trim()
-            });
-        }
-        return daftar;
-    }
+    const KELOMPOK_TULIP = {
+        name: 'Koleksi Bunga Tulip',
+        items: [
+            { id: 'Tulip White Pink', name: 'Tulip W&P', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@85790c6be73311616dec26fba3d31ee9f9732b46/6F5F4352-4B96-4801-A63F-4DDDAA32D2AF.png' },
+            { id: 'Tulip Merah Kuning', name: 'Tulip Merah Kuning', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/FD86678E-B28E-4092-836D-025EF0CB0FCE.png' },
+            { id: 'Tulip Pink', name: 'Tulip Pink', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/C3D009CF-0FC6-41BF-9C50-3998C4983E5B.png' },
+            { id: 'Tulip Pink Kuning', name: 'Tulip Pink & Kuning', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/7516E1F6-3D34-4E0C-86F9-9E14C5D11D7A.png' }
+        ]
+    };
+
+    const KELOMPOK_LILY = {
+        name: 'Koleksi Bunga Lily',
+        items: [
+            { id: 'White Lily', name: 'Bouquet White Lily', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@a0162904e797c853127be7fd6686381c7130d6b8/339A36C1-65A7-46C5-A115-0453D7AFE8E4.png' }
+        ]
+    };
+
+    const KELOMPOK_CAMPURAN = {
+        name: 'Koleksi Bunga Campuran',
+        items: [
+            { id: 'Campuran 1', name: 'Bouquet Campuran Elegan', img: 'https://cdn.jsdelivr.net/gh/dailygif/sayang@a0162904e797c853127be7fd6686381c7130d6b8/82EABDE7-41F9-4CC4-BC8F-638C1D48654B.png' },
+            { id: 'Campuran 2', name: 'Boquet Campuran Asri', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/38511526-C8F9-4DF4-BBF0-B0A88324B16B.png' }
+        ]
+    };
+
+    const KELOMPOK_KHUSUS = {
+        name: 'Koleksi Bunga Khusus',
+        items: [
+            { id: 'Brown Campur', name: 'Brown Campuran', img: 'https://cdn.jsdelivr.net/gh/dailygif/asri@610b95d418c15d278e5a41f22dc2d9fe0f609cec/E93DF109-FCB6-4D23-BD33-BFED4309C856.png' }
+        ]
+    };
 
     const ASSET_BOUQUETS = {
-        'A': { name: 'Koleksi Matahari', items: ambilDaftarMatahariOtomatis() },
-        'B': { name: 'Koleksi Rose', items: [
-            { id: 'Elegant Rose', name: 'Elegant Rose', img: LINK_BUNGA.elegantRose },
-            { id: 'Clasic Rose', name: 'Rose Clasic', img: LINK_BUNGA.clasicRose }
-        ]},
-        'C': { name: 'Koleksi Tulip', items: [
-            { id: 'Tulip White Pink', name: 'Tulip W&P', img: LINK_BUNGA.tulipWhitePink },
-            { id: 'Tulip Merah Kuning', name: 'Tulip Merah Kuning', img: LINK_BUNGA.tulipMerahKuning },
-            { id: 'Tulip Pink', name: 'Tulip Pink', img: LINK_BUNGA.tulipPink },
-            { id: 'Tulip Pink Kuning', name: 'Tulip Pink & Kuning', img: LINK_BUNGA.tulipPinkKuning }
-        ]},
-        'D': { name: 'Koleksi Lily', items: [
-            { id: 'White Lily', name: 'Bouquet White Lily', img: LINK_BUNGA.whiteLily }
-        ]},
-        'E': { name: 'Koleksi Campuran', items: [
-            { id: 'Campuran 1', name: 'Bouquet Campuran Elegan', img: LINK_BUNGA.campuran1 },
-            { id: 'Campuran 2', name: 'Boquet Campuran Asri', img: LINK_BUNGA.campuran2 }
-        ]},
-        'F': { name: 'Koleksi Khusus', items: [
-            { id: 'Brown Campur', name: 'Brown Campuran', img: LINK_BUNGA.brownCampur }
-        ]}
+        A: KELOMPOK_MATAHARI,
+        B: KELOMPOK_ROSE,
+        C: KELOMPOK_TULIP,
+        D: KELOMPOK_LILY,
+        E: KELOMPOK_CAMPURAN,
+        F: KELOMPOK_KHUSUS
     };
 
-    global.LINK_BUNGA = LINK_BUNGA;
     global.ASSET_BOUQUETS = ASSET_BOUQUETS;
-    global.dispatchEvent(new Event('dailygift:catalog-ready'));
+    global.KATALOG_VERSION = KATALOG_VERSION;
+    global.dispatchEvent(new CustomEvent('dailygift:catalog-ready', { detail: { version: KATALOG_VERSION } }));
 })(window);
